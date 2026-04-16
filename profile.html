@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Аромат&Гигиена - Личный кабинет</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Roboto, sans-serif; background: #fff; color: #1e2a2e; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .header { background: white; box-shadow: 0 2px 15px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; padding: 16px 0; border-bottom: 1px solid #f0e4d4; }
+        .header__inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+        .header__logo-link { text-decoration: none; display: flex; align-items: center; gap: 16px; }
+        .header__logo { width: 60px; height: 60px; background: #e9dfd1; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 34px; }
+        .header__title h1 { font-size: 1.7rem; font-weight: 600; color: #2c3e2f; }
+        .header__title p { font-size: 0.85rem; color: #7d6e5a; }
+        .burger { display: none; flex-direction: column; cursor: pointer; gap: 5px; z-index: 101; }
+        .burger span { width: 28px; height: 3px; background: #3a5a3a; border-radius: 3px; transition: 0.3s; }
+        .burger_active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+        .burger_active span:nth-child(2) { opacity: 0; }
+        .burger_active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+        .nav { transition: 0.3s; }
+        .nav__list { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; align-items: center; }
+        .nav__link { text-decoration: none; color: #3a5a3a; font-weight: 500; padding: 8px 0; white-space: nowrap; }
+        .nav__link:hover { color: #b8860b; }
+        .cart-badge { background: #b8860b; color: white; border-radius: 20px; padding: 2px 8px; font-size: 0.7rem; margin-left: 5px; }
+        @media (max-width: 768px) {
+            .burger { display: flex; }
+            .nav { position: fixed; top: 92px; left: -100%; width: 80%; max-width: 300px; height: calc(100vh - 92px); background: white; box-shadow: 2px 0 20px rgba(0,0,0,0.1); transition: left 0.3s ease; z-index: 99; padding: 30px 20px; overflow-y: auto; }
+            .nav_open { left: 0; }
+            .nav__list { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .nav__link { font-size: 1.1rem; width: 100%; }
+            .container { padding: 0 16px; }
+        }
+        .footer { background: #faf7f2; border-top: 1px solid #e9dfd1; padding: 32px 0 24px; margin-top: 60px; }
+        .footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; }
+        .footer__copy { text-align: center; margin-top: 30px; font-size: 0.8rem; color: #7b6b58; }
+        .page { margin: 40px 0 60px; }
+        .page__title { font-size: 2rem; font-weight: 600; margin-bottom: 28px; border-left: 6px solid #b8860b; padding-left: 20px; color: #2c3e2f; }
+        .page__subtitle { font-size: 1.3rem; margin: 24px 0 16px; color: #5a3a22; }
+        .auth-form { background: white; border-radius: 28px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); max-width: 450px; margin: 0 auto; }
+        .auth-form input, .auth-form button { width: 100%; padding: 12px; margin: 10px 0; border-radius: 40px; border: 1px solid #e0d0c0; }
+        .auth-form button { background: #b8860b; color: white; font-weight: bold; cursor: pointer; }
+        .bonus-card { background: linear-gradient(135deg, #f9e7d2 0%, #f5e0c4 100%); border-radius: 32px; padding: 32px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: center; margin-top: 20px; }
+        .bonus-card__qr { background: white; padding: 20px; border-radius: 32px; text-align: center; }
+        .qr-code { width: 140px; height: 140px; background: repeating-linear-gradient(45deg, #000 0px, #000 6px, #fff 6px, #fff 12px); margin: 0 auto; position: relative; border-radius: 16px; }
+        .qr-code::after { content: "🌿"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 28px; background: white; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 12px; }
+        @media (max-width: 768px) { .container { padding: 0 16px; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <a href="index.html" class="header__logo-link">
+                <div class="header__logo">🌿</div>
+                <div class="header__title"><h1>Аромат&Гигиена</h1><p>Парфюмерия и средства гигиены</p></div>
+            </a>
+            <div class="burger" id="burgerBtn"><span></span><span></span><span></span></div>
+            <nav class="nav" id="navMenu">
+                <ul class="nav__list">
+                    <li><a href="index.html" class="nav__link">Главная</a></li>
+                    <li><a href="catalog.html" class="nav__link">Каталог</a></li>
+                    <li><a href="info.html" class="nav__link">Справка</a></li>
+                    <li><a href="about.html" class="nav__link">О фирме</a></li>
+                    <li><a href="cart.html" class="nav__link">Корзина <span id="cartCount" class="cart-badge">0</span></a></li>
+                    <li><a href="profile.html" class="nav__link" id="profileLink">Вход</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <div class="page">
+            <h1 class="page__title">Личный кабинет</h1>
+            <div id="authSection"></div>
+            <div id="profileInfo" style="display:none;"></div>
+            <div id="bonusCardBlock" style="margin-top: 30px; display: none;">
+                <h2 class="page__subtitle">🎁 Бонусная карта</h2>
+                <div class="bonus-card">
+                    <div>
+                        <div style="font-weight:bold;">Карта лояльности</div>
+                        <div>Gold статус</div>
+                        <div>0000 1234 5678 9123</div>
+                        <p>✨ Накопление: 5% баллами от покупок<br>🎁 День рождения: двойные баллы</p>
+                        <p><strong>Держатель:</strong> <span id="bonusUserName">Клиент</span><br>Бонусы: 1 250 баллов</p>
+                    </div>
+                    <div class="bonus-card__qr">
+                        <div class="qr-code"></div>
+                        <p>📱 Сканируйте QR-код</p>
+                        <p>Промокод: AROMA2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div><h4>Контакты</h4><p>📞 +7 (495) 123-45-67</p><p>✉️ info@aroma-hygiene.ru</p></div>
+            <div><h4>Реквизиты</h4><p>ООО "Парфюмерия и средства гигиены"</p><p>ИНН 7712345678</p></div>
+        </div>
+        <div class="footer__copy">© 2026 ООО "Парфюмерия и средства гигиены"</div>
+    </footer>
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        function updateCartUI() {
+            const cartCountSpan = document.getElementById('cartCount');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            if (cartCountSpan) cartCountSpan.innerText = totalItems;
+        }
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        function saveUserSession(user) { localStorage.setItem('currentUser', JSON.stringify(user)); currentUser = user; }
+        function logout() { localStorage.removeItem('currentUser'); currentUser = null; updateAuthUI(); window.location.href = 'index.html'; }
+        function register(email, password) {
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            if (users.find(u => u.email === email)) return false;
+            users.push({ email, password });
+            localStorage.setItem('users', JSON.stringify(users));
+            saveUserSession({ email });
+            return true;
+        }
+        function login(email, password) {
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.email === email && u.password === password);
+            if (user) { saveUserSession({ email }); return true; }
+            return false;
+        }
+        function updateAuthUI() {
+            const authDiv = document.getElementById('authSection');
+            const profileDiv = document.getElementById('profileInfo');
+            const profileLink = document.getElementById('profileLink');
+            const bonusBlock = document.getElementById('bonusCardBlock');
+            if (!currentUser) {
+                if (authDiv) authDiv.style.display = 'block';
+                if (profileDiv) profileDiv.style.display = 'none';
+                if (bonusBlock) bonusBlock.style.display = 'none';
+                if (profileLink) profileLink.innerText = 'Вход';
+                if (authDiv) {
+                    authDiv.innerHTML = `<div class="auth-form"><h3>Вход</h3><input type="email" id="loginEmail" placeholder="Email"><input type="password" id="loginPass" placeholder="Пароль"><button id="doLogin">Войти</button><hr><h3>Регистрация</h3><input type="email" id="regEmail" placeholder="Email"><input type="password" id="regPass" placeholder="Пароль"><button id="doRegister">Зарегистрироваться</button></div>`;
+                    document.getElementById('doLogin')?.addEventListener('click', () => {
+                        const email = document.getElementById('loginEmail').value;
+                        const pass = document.getElementById('loginPass').value;
+                        if (login(email, pass)) { updateAuthUI(); alert('Добро пожаловать!'); }
+                        else alert('Неверный email или пароль');
+                    });
+                    document.getElementById('doRegister')?.addEventListener('click', () => {
+                        const email = document.getElementById('regEmail').value;
+                        const pass = document.getElementById('regPass').value;
+                        if (register(email, pass)) { alert('Регистрация успешна! Вы вошли.'); updateAuthUI(); }
+                        else alert('Пользователь уже существует');
+                    });
+                }
+            } else {
+                if (authDiv) authDiv.style.display = 'none';
+                if (profileDiv) {
+                    profileDiv.style.display = 'block';
+                    profileDiv.innerHTML = `<div class="auth-form"><h3>Добро пожаловать, ${currentUser.email}</h3><p>Ваши заказы: пока пусто</p><p>Накоплено бонусов: 1 250 баллов</p><button id="logoutBtn">Выйти</button></div>`;
+                }
+                if (bonusBlock) {
+                    bonusBlock.style.display = 'block';
+                    const bonusUserName = document.getElementById('bonusUserName');
+                    if (bonusUserName) bonusUserName.innerText = currentUser.email.split('@')[0];
+                }
+                if (profileLink) profileLink.innerText = currentUser.email.split('@')[0];
+                document.getElementById('logoutBtn')?.addEventListener('click', () => { logout(); });
+            }
+        }
+        const burgerBtn = document.getElementById('burgerBtn');
+        const navMenu = document.getElementById('navMenu');
+        function toggleBurger() { burgerBtn.classList.toggle('burger_active'); navMenu.classList.toggle('nav_open'); }
+        function closeBurger() { burgerBtn.classList.remove('burger_active'); navMenu.classList.remove('nav_open'); }
+        burgerBtn.addEventListener('click', toggleBurger);
+        document.querySelectorAll('.nav__link').forEach(link => { link.addEventListener('click', () => closeBurger()); });
+        updateAuthUI();
+        updateCartUI();
+    </script>
+</body>
+</html>
